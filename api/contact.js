@@ -8,6 +8,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 
 module.exports = async (req, res) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow'); // a form endpoint, not a page for search engines
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }
   const key = process.env.BREVO_API_KEY;
   if (!key) return res.status(500).json({ ok: false, error: 'not-configured' });
