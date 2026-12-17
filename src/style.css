@@ -300,3 +300,4 @@ footer.site a:hover{color:var(--tape)}
 [dir=ltr] h1,[dir=ltr] h2,[dir=ltr] h3{letter-spacing:-.015em}
 [dir=ltr] .hero-copy{max-width:720px}
 @media(max-width:860px){[dir=ltr] .hero::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--deep) 84%,transparent),color-mix(in srgb,var(--deep) 72%,transparent))}}
+.rockit-credit{margin:16px 0 0;text-align:center;font-size:.85rem}.rockit-credit a{color:inherit;text-decoration:underline}

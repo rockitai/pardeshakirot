@@ -322,6 +322,7 @@ footer.site a:hover{color:var(--tape)}
 [dir=ltr] h1,[dir=ltr] h2,[dir=ltr] h3{letter-spacing:-.015em}
 [dir=ltr] .hero-copy{max-width:720px}
 @media(max-width:860px){[dir=ltr] .hero::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--deep) 84%,transparent),color-mix(in srgb,var(--deep) 72%,transparent))}}
+.rockit-credit{margin:16px 0 0;text-align:center;font-size:.85rem}.rockit-credit a{color:inherit;text-decoration:underline}
 
 </style>
 </head>
@@ -871,23 +872,17 @@ footer.site a:hover{color:var(--tape)}
 <div data-view="accessibility" hidden>
   <section class="phead"><div class="in"><h1>Accessibility Statement</h1></div></section>
   <section class="band"><div class="in"><div class="doc">
-    <p class="upd">Last updated: 27 May 2026</p>
-    <p>Pardes Investigations is committed to making its services accessible to the whole public. We work to implement the guidelines of Israeli Standard IS 5568, which is based on the WCAG 2.1 guidelines at level AA.</p>
-    <p><strong>Accessibility level:</strong> AA (Israeli Standard IS 5568)</p>
-    <h2>1. Accessibility policy</h2><p>We believe in equal rights and in every person's right to receive information and services independently and equally. This website was designed and built with particular emphasis on accessibility for people with disabilities.</p>
-    <h2>2. Accessibility features on the website</h2>
-    <ul><li>Keyboard navigation support</li><li>Screen reader support</li><li>Appropriate color contrast</li><li>Flexible, resizable font sizes</li><li>Detailed image descriptions (alt text)</li><li>Hierarchically structured headings</li><li>Descriptive, clear links</li><li>Zoom up to 200% without loss of content</li></ul>
-    <p><strong>WCAG 2.1 compliance</strong></p><p>The website complies with level AA of the WCAG 2.1 standard, which includes:</p>
-    <ul><li><strong>Perceivable:</strong> information is presented in ways users can perceive</li><li><strong>Operable:</strong> interface components can be operated</li><li><strong>Understandable:</strong> information and the user interface are understandable</li><li><strong>Robust:</strong> content can be interpreted by a wide range of technologies</li></ul>
-    <h2>3. Supported assistive technologies</h2>
-    <ul><li>NVDA (Windows)</li><li>JAWS (Windows)</li><li>VoiceOver (Mac/iOS)</li><li>TalkBack (Android)</li><li>Dragon NaturallySpeaking</li><li>Switch navigation</li></ul>
-    <h2>4. Accessibility testing</h2><p>The website was tested using:</p>
-    <ul><li>Automated accessibility testing tools</li><li>Manual testing with screen readers</li><li>Keyboard-only navigation</li><li>Color contrast checks</li><li>Testing with users with disabilities</li></ul>
-    <h2>5. Ongoing improvements</h2><p>We continually work to improve the website's accessibility and update it in line with technological developments and user feedback.</p>
-    <h2>6. Contact and feedback</h2><p>If you have encountered an accessibility problem on the website or need assistance, please contact us:</p>
-    <ul><li>Company: Pardes Investigations</li><li>Email: info@prdsbi.com</li><li>Phone: <span dir="ltr">+972-54-397-5210</span></li></ul>
-    <p><strong>Response times:</strong> we will reply to accessibility inquiries within 3 business days and work to resolve them within 10 business days.</p>
-    <p><strong>Complaints:</strong> complaints can be submitted to the Commission for Equal Rights of Persons with Disabilities at the Israeli Ministry of Justice.</p>
+    <p class="upd">Last updated: 17 December 2026</p>
+    <p>Pardes Investigations wants everyone, including people with disabilities, to be able to use this website independently. The website was made accessible in line with the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568, which is based on WCAG 2.1 level AA.</p>
+    <p><strong>Conformance:</strong> the website was adapted, as far as possible, to level AA.</p>
+    <h2>1. What we made accessible</h2>
+    <ul><li>Full keyboard navigation with a clear focus indicator</li><li>Structured headings and labelled regions for screen readers</li><li>Text alternatives for images</li><li>Labels for every form field</li><li>Colour contrast at level AA</li><li>Works on phones and with zoom up to 200%</li><li>An accessibility menu: text size, high contrast, grayscale, link highlighting, readable font and stopping animations</li></ul>
+    <h2>2. How we tested</h2><p>The website was tested in December 2026:</p>
+    <ul><li>Automated testing with axe against WCAG 2.1 AA, on desktop and mobile</li><li>Keyboard-only navigation</li><li>Colour contrast checks</li></ul>
+    <h2>3. Known limitations</h2><p>Third-party services (such as WhatsApp) are not fully under our control. If any information on the website is not accessible to you, we will gladly provide it by phone or email.</p>
+    <h2>4. Accessibility contact</h2><p>If you have an accessibility problem on the website or need help, please contact us:</p>
+    <ul><li>Name: Accessibility contact, Pardes Investigations</li><li>Email: <a href="mailto:info@prdsbi.com">info@prdsbi.com</a></li><li>Phone: <a href="tel:+972543975210" dir="ltr">+972-54-397-5210</a></li></ul>
+    <p>To help us handle your request, please tell us which page had the problem, what you were trying to do and which browser or assistive technology you used. We will reply within 3 business days.</p>
   </div></div></section>
 </div>
 
@@ -913,10 +908,12 @@ footer.site a:hover{color:var(--tape)}
       <span>© 2026 Pardes Investigations. All rights reserved.</span>
       <nav aria-label="Legal links"><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#accessibility">Accessibility</a><a href="../" data-lang-switch="../" hreflang="he" lang="he" dir="rtl">עברית</a></nav>
     </div>
+    <p class="rockit-credit" lang="en" dir="ltr">Built by <a href="https://rock-it.co.il" target="_blank" rel="noopener">RockIT</a></p>
   </div>
 </footer>
 
 <a class="wa" href="https://wa.me/972543975210">WhatsApp</a>
+<script src="/js/a11y-widget.js" defer data-statement="/en/#accessibility" data-side="right"></script>
 
 <script>
 (function(){
