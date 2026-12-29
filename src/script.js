@@ -41,7 +41,7 @@
     burger.setAttribute('aria-expanded',open?'true':'false');
   });
 
-  /* forms: sent to info@prdsbi.com by the site's own function (api/contact.js, through Brevo) */
+  /* forms: sent to info@prdsbi.com by the site's own function (api/contact.js, through Resend) */
   var FORM_URL='/api/contact';
   var forms=document.querySelectorAll('.lead-form');
   Array.prototype.forEach.call(forms,function(form){
@@ -61,4 +61,12 @@
         .then(function(){btn.disabled=false;btn.textContent=label;});
     });
   });
+
+  /* the accessibility menu's "stop animations" also pauses the hero video */
+  var video=document.querySelector(".hero-video"),root=document.documentElement;
+  if(video&&window.MutationObserver){
+    var still=function(){if(root.classList.contains("a11yw-still")){video.pause();}else if(video.paused){var p=video.play();if(p&&p.catch){p.catch(function(){});}}};
+    new MutationObserver(still).observe(root,{attributes:true,attributeFilter:["class"]});
+    if(root.classList.contains("a11yw-still")){still();}
+  }
 })();

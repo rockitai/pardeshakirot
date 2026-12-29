@@ -1,8 +1,8 @@
-// Vercel serverless function: sends website inquiries to the office by email through Brevo.
+// Vercel serverless function: sends website inquiries to the office by email through Resend.
 // Env vars (Vercel → Project → Settings → Environment Variables):
-//   BREVO_API_KEY   – Brevo API key (required)
+//   RESEND_API_KEY  – RockIT shared Resend key, sends from rock-it.co.il only (required)
 //   CONTACT_TO      – where inquiries go (default info@prdsbi.com)
-//   CONTACT_SENDER  – a sender address verified in Brevo (default info@prdsbi.com)
+//   MAIL_FROM       – sender on a domain verified in Resend (default hello@rock-it.co.il)
 //   CONTACT_CC      – optional, comma-separated addresses that get a copy of every inquiry
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
@@ -10,7 +10,7 @@ const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
 module.exports = async (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow'); // a form endpoint, not a page for search engines
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }
-  const key = process.env.BREVO_API_KEY;
+  const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(500).json({ ok: false, error: 'not-configured' });
 
   let b = req.body;
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
   if (!name || !phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'invalid' });
 
   const to = process.env.CONTACT_TO || 'info@prdsbi.com';
-  const sender = process.env.CONTACT_SENDER || 'info@prdsbi.com';
+  const from = process.env.MAIL_FROM || 'P.R.D.S Website <hello@rock-it.co.il>';
   const cc = (process.env.CONTACT_CC || '').split(',').map(s => s.trim()).filter(s => s && s.toLowerCase() !== to.toLowerCase());
   const L = lang === 'en'
     ? { subject: 'Website inquiry (English site)', name: 'Name', phone: 'Phone', email: 'Email', message: 'Message' }
@@ -34,22 +34,22 @@ module.exports = async (req, res) => {
 <table style="border-collapse:collapse;min-width:320px">${row(L.name, name)}${row(L.phone, phone)}${row(L.email, email)}${message ? row(L.message, message) : ''}</table></div>`;
 
   try {
-    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { 'api-key': key, 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        sender: { name: 'P.R.D.S Website', email: sender },
-        to: [{ email: to }],
-        ...(cc.length ? { cc: cc.map(email => ({ email })) } : {}),
-        replyTo: { email, name },
+        from,
+        to: [to],
+        ...(cc.length ? { cc } : {}),
+        reply_to: email,
         subject: `${L.subject} — ${name}`,
-        htmlContent: html
+        html
       })
     });
-    if (!r.ok) { console.error('Brevo error', r.status, await r.text()); return res.status(502).json({ ok: false, error: 'send-failed' }); }
+    if (!r.ok) { console.error('Resend error', r.status, await r.text()); return res.status(502).json({ ok: false, error: 'send-failed' }); }
     return res.status(200).json({ ok: true });
   } catch (e) {
-    console.error('Brevo request failed', e);
+    console.error('Resend request failed', e);
     return res.status(502).json({ ok: false, error: 'send-failed' });
   }
 };

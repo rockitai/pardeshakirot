@@ -283,7 +283,7 @@ footer.site a{text-decoration:none}
 footer.site a:hover{color:var(--tape)}
 .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;color:var(--deep-mute);font-size:.9rem}
 .fbot nav{display:flex;gap:18px;flex-wrap:wrap}
-.wa{position:fixed;z-index:40;inset-inline-end:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:58px;height:58px;display:grid;place-items:center;background:#25d366;color:#fff;border-radius:50%;box-shadow:0 12px 28px -8px #000b;transition:transform .15s var(--ease)}
+.wa{position:fixed;z-index:40;left:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:58px;height:58px;display:grid;place-items:center;background:#25d366;color:#fff;border-radius:50%;box-shadow:0 12px 28px -8px #000b;transition:transform .15s var(--ease)}
 .wa:hover{transform:scale(1.06)}
 .wa svg{width:30px;height:30px;fill:currentColor}
 /* line icons (replace emojis) */
@@ -321,3 +321,5 @@ footer.site a:hover{color:var(--tape)}
 .form-status.ok{background:#e3f4ea;color:#14532d}
 .form-status.err{background:#fde8e8;color:#7f1d1d}
 button[disabled]{opacity:.7;cursor:progress}
+@media(max-width:860px){.fbot{padding-bottom:72px}}
+.rockit-credit a{color:inherit;text-decoration:underline}
